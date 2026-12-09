@@ -1,11 +1,11 @@
 import express from "express"
-import PORT from "./config/env.js"
+import {env}from "./config/env.js"
+import {healthRouter} from "./routes/health.routes.js"
+
 const app = express()
 
+app.use("/api/health", healthRouter)
 
-
-
-
-app.listen(PORT, ()=>{
-    console.log(`Server Running`)
+app.listen(env.PORT, ()=>{
+    console.log(`Server running ${env.PORT} (${env.NODE_ENVS})`)
 })
